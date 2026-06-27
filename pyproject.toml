@@ -1,0 +1,30 @@
+[project]
+name = "multi-session-summarise"
+version = "0.1.0"
+description = "Multi-project, multi-session summarisation for Opencode and AI coding agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = [
+  "opencode",
+  "multi-session",
+  "session-summary",
+  "ai-agents",
+  "claude-code",
+  "agentic-workflows",
+  "coding-agent",
+  "developer-productivity",
+  "sqlite",
+  "multi-project",
+]
+authors = [{ name = "multi-session-summarise contributors" }]
+
+[project.scripts]
+multi-session-summarise = "scripts.multi_session_summarise:main"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scripts*"]
