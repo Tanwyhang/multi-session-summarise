@@ -116,6 +116,8 @@ Recent context:
 Status: in-progress scheduler behavior update.
 ```
 
+For a fuller management-brief example with multiple fictional projects, see `examples/management-brief.md`.
+
 ## Skill Installation
 
 Recommended install method:

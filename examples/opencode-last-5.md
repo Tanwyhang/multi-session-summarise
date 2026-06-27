@@ -48,3 +48,5 @@ Newest intent: completed and pushed.
 
 Status: done.
 ```
+
+See `examples/management-brief.md` for the preferred multi-project management style with status and next action per project.
