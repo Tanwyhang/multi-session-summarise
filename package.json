@@ -1,0 +1,40 @@
+{
+  "name": "multi-session-summarise",
+  "version": "0.2.0",
+  "description": "Multi-project, multi-session summarisation for Opencode and AI coding agents.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "multi-session-summarise": "bin/multi-session-summarise.js"
+  },
+  "files": [
+    "bin/",
+    "scripts/*.py",
+    "skills/*/SKILL.md",
+    "skills/*/scripts/*.py",
+    "docs/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "opencode",
+    "multi-session",
+    "session-summary",
+    "ai-agents",
+    "claude-code",
+    "agentic-workflows",
+    "coding-agent",
+    "developer-productivity",
+    "sqlite",
+    "multi-project"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tanwyhang/multi-session-summarise.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Tanwyhang/multi-session-summarise/issues"
+  },
+  "homepage": "https://github.com/Tanwyhang/multi-session-summarise#readme"
+}

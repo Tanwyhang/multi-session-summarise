@@ -34,6 +34,8 @@ If you summarise only the “latest session”, you miss the real state. This sk
 - Portable method for Claude Code and other agentic coding frameworks.
 - Includes an installable agent skill at `skills/multi-session-summarise/SKILL.md`.
 - Installable with `npx skills add Tanwyhang/multi-session-summarise --skill multi-session-summarise`.
+- Includes an npx-native Node CLI with no npm dependencies.
+- Uses the system `sqlite3` CLI first for best active SQLite/WAL compatibility, with Python fallback.
 
 ## Quick Start
 
@@ -64,7 +66,7 @@ npx skills add Tanwyhang/multi-session-summarise --list
 Run the standalone utility from a cloned repository:
 
 ```bash
-python scripts/multi_session_summarise.py \
+node bin/multi-session-summarise.js \
   --project ProjectAlpha=/path/to/project-alpha \
   --project ProjectBeta=/path/to/project-beta \
   --project ProjectGamma=/path/to/project-gamma \
@@ -72,16 +74,31 @@ python scripts/multi_session_summarise.py \
   --limit 5
 ```
 
+Run directly through npx from GitHub:
+
+```bash
+npx github:Tanwyhang/multi-session-summarise \
+  --project ProjectAlpha=/path/to/project-alpha \
+  --project ProjectBeta=/path/to/project-beta \
+  --limit 5
+```
+
+After npm publication, the command becomes:
+
+```bash
+npx multi-session-summarise --project ProjectAlpha=/path/to/project-alpha --limit 5
+```
+
 JSON output:
 
 ```bash
-python scripts/multi_session_summarise.py --limit 5 --json
+node bin/multi-session-summarise.js --limit 5 --json
 ```
 
 Custom Opencode database path:
 
 ```bash
-python scripts/multi_session_summarise.py --db ~/.local/share/opencode/opencode.db
+node bin/multi-session-summarise.js --db ~/.local/share/opencode/opencode.db
 ```
 
 ## Example Output
@@ -127,6 +144,12 @@ The installable skill includes a bundled utility script at:
 skills/multi-session-summarise/scripts/multi_session_summarise.py
 ```
 
+The repository also includes a Node CLI at:
+
+```text
+bin/multi-session-summarise.js
+```
+
 See `docs/npx-skills.md` for `npx skills add`, `npx skills use`, global installs, and multi-agent examples.
 
 ## CLI Options
@@ -170,10 +193,11 @@ See `docs/claude-code.md` and `docs/generic-agent-cli.md`.
 
 ## Safety
 
-- Uses SQLite read-only immutable mode for Opencode DB access.
+- Uses read-only SQLite access.
+- The Node CLI prefers the system `sqlite3` command because it handles live SQLite databases and WAL files well.
 - Redacts common token/key/password patterns by default.
 - Does not write to session stores.
-- Does not require network access.
+- Does not require network access after install.
 
 ## License
 

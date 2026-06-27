@@ -32,13 +32,22 @@ Do not summarise only the latest session per project unless the user explicitly 
 
 ## Opencode Workflow
 
-If this skill was installed with `npx skills add`, use the bundled script from this skill directory when file access is available:
+If this skill was installed with `npx skills add`, follow the method in this file first. If a cloned repository or package checkout is available, prefer the Node CLI because it is npx-native and has no npm dependencies:
+
+```bash
+node bin/multi-session-summarise.js \
+  --project ProjectAlpha=/path/to/project-alpha \
+  --project ProjectBeta=/path/to/project-beta \
+  --limit 5
+```
+
+The installable skill also includes a Python fallback helper inside the skill directory:
 
 ```text
 scripts/multi_session_summarise.py
 ```
 
-Example command from the installed skill directory or a cloned repository:
+Example fallback command from the installed skill directory:
 
 ```bash
 python scripts/multi_session_summarise.py \
